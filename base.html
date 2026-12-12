@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Online Security Guard Hiring{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="{% url 'home' %}">SecureHire</a>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'book_guard' %}">Hire a Guard</a>
+        <a href="{% url 'check_booking' %}">Check Booking</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'guard_list' %}">Guards</a>
+            <a href="{% url 'admin_logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'admin_login' %}">Admin Login</a>
+        {% endif %}
+    </nav>
+</header>
+<main class="container">
+    {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer>Online Security Guard Hiring System · Django Student Project</footer>
+</body>
+</html>

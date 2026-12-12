@@ -1,0 +1,17 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Home | SecureHire{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Find the right security guard for your needs</h1>
+    <p>Submit a hiring request and track its status using your booking number.</p>
+    <a class="button" href="{% url 'book_guard' %}">Hire a Guard</a>
+</section>
+<h2>Available Security Guards</h2>
+<div class="cards">
+{% for guard in guards %}
+    <div class="card"><h3>{{ guard.name }}</h3><p>{{ guard.experience }} years of experience</p></div>
+{% empty %}
+    <p>No guards have been added yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

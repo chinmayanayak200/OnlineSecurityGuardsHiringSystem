@@ -1,0 +1,10 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Manage Guards{% endblock %}
+{% block content %}
+<h1>Security Guards</h1>
+<p><a class="button" href="{% url 'add_guard' %}">Add New Guard</a></p>
+<div class="table-wrap"><table><tr><th>Name</th><th>Phone</th><th>Address</th><th>Experience</th></tr>
+{% for guard in guards %}<tr><td>{{ guard.name }}</td><td>{{ guard.phone }}</td><td>{{ guard.address }}</td><td>{{ guard.experience }} years</td></tr>
+{% empty %}<tr><td colspan="4">No guards added.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="stats">
+<div class="stat"><span>Total Guards</span><strong>{{ guards }}</strong></div>
+<div class="stat"><span>Total Bookings</span><strong>{{ total_bookings }}</strong></div>
+<div class="stat"><span>Pending Requests</span><strong>{{ pending }}</strong></div>
+</div>
+<p><a class="button" href="{% url 'add_guard' %}">Add Security Guard</a> <a class="button secondary" href="{% url 'guard_list' %}">Manage Guards</a></p>
+<h2>Booking Requests</h2>
+<div class="table-wrap"><table>
+<tr><th>Booking No.</th><th>Customer</th><th>Phone</th><th>Status</th><th>Update</th></tr>
+{% for booking in bookings %}
+<tr><td>{{ booking.booking_number }}</td><td>{{ booking.customer_name }}</td><td>{{ booking.phone }}</td><td>{{ booking.status }}</td>
+<td><form class="inline-form" method="post" action="{% url 'update_booking' booking.id %}">{% csrf_token %}
+<select name="status"><option {% if booking.status == 'Pending' %}selected{% endif %}>Pending</option><option {% if booking.status == 'Accepted' %}selected{% endif %}>Accepted</option><option {% if booking.status == 'Rejected' %}selected{% endif %}>Rejected</option></select>
+<select name="guard"><option value="">No guard</option>{% for guard in booking_guard_options %}<option value="{{ guard.id }}">{{ guard.name }}</option>{% endfor %}</select>
+<button type="submit">Save</button></form></td></tr>
+{% empty %}<tr><td colspan="5">No booking requests yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

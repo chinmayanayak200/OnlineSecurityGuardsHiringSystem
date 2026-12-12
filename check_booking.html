@@ -1,0 +1,20 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Check Booking{% endblock %}
+{% block content %}
+<div class="form-card">
+<h1>Check Booking Status</h1>
+<form method="post">{% csrf_token %}
+<label>Booking number</label><input name="booking_number" required>
+<button class="button" type="submit">Check Status</button>
+</form>
+{% if booking %}
+<div class="result">
+    <h3>Booking Details</h3>
+    <p><b>Name:</b> {{ booking.customer_name }}</p>
+    <p><b>Booking number:</b> {{ booking.booking_number }}</p>
+    <p><b>Status:</b> {{ booking.status }}</p>
+    <p><b>Assigned guard:</b> {{ booking.guard|default:"Not assigned" }}</p>
+</div>
+{% endif %}
+</div>
+{% endblock %}

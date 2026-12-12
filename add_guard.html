@@ -1,0 +1,12 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Add Guard{% endblock %}
+{% block content %}
+<div class="form-card"><h1>Add Security Guard</h1>
+<form method="post">{% csrf_token %}
+<label>Guard name</label><input name="name" required>
+<label>Mobile number</label><input name="phone" maxlength="15" required>
+<label>Address</label><textarea name="address" required></textarea>
+<label>Experience (years)</label><input name="experience" type="number" min="0" value="0" required>
+<button class="button" type="submit">Save Guard</button>
+</form></div>
+{% endblock %}

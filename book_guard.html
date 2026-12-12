@@ -1,0 +1,13 @@
+{% extends 'securityapp/base.html' %}
+{% block title %}Hire a Guard{% endblock %}
+{% block content %}
+<div class="form-card">
+<h1>Security Guard Hiring Request</h1>
+<form method="post">{% csrf_token %}
+    <label>Your name</label><input name="customer_name" required>
+    <label>Mobile number</label><input name="phone" type="tel" maxlength="15" required>
+    <label>Address / Location</label><textarea name="address" required></textarea>
+    <button class="button" type="submit">Submit Request</button>
+</form>
+</div>
+{% endblock %}
