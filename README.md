@@ -1,6 +1,6 @@
 # Online Security Guards Hiring System
 
-A web-based Django application designed to streamline the process of hiring and managing security guards online[span_1](start_span)[span_1](end_span).
+A web-based Django application designed to streamline the process of hiring and managing security guards online.
 
 ## Features
 - User registration and login authentication
@@ -21,4 +21,3 @@ OnlineSecurityGuard_Beginner/
 ├── static/                             # CSS, JS, and images
 ├── db.sqlite3                          # SQLite database
 ├── manage.py
-└── requirements.txt
